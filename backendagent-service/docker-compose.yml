@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: backendagent-postgres
+    environment:
+      POSTGRES_DB: agentic_pioneer
+      POSTGRES_USER: kavya
+      POSTGRES_PASSWORD: Postgres@123
+    ports:
+      - "5432:5432"
+    volumes:
+      - backendagent_pgdata:/var/lib/postgresql/data
+
+volumes:
+  backendagent_pgdata:
