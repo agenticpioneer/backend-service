@@ -1,4 +1,4 @@
-package in.org.rebit.pioneer.common.dto;
+package in.org.rebit.pioneer.common.util;
 
 import org.springframework.data.domain.Page;
 

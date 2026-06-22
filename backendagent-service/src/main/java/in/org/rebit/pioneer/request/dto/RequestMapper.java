@@ -22,6 +22,7 @@ public final class RequestMapper {
                 entity.getComplaintCategory(),
                 entity.getComplaintSubject(),
                 entity.getComplaintDescription(),
+                entity.getSummary(),
                 entity.getReferenceNumber(),
                 entity.getIncidentDate(),
                 entity.getRequestDecision(),

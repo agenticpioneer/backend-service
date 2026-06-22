@@ -1,6 +1,6 @@
 package in.org.rebit.pioneer.request.service;
 
-import in.org.rebit.pioneer.common.dto.PageResponse;
+import in.org.rebit.pioneer.common.util.PageResponse;
 import in.org.rebit.pioneer.request.dto.RequestMapper;
 import in.org.rebit.pioneer.request.dto.RequestSummaryDto;
 import in.org.rebit.pioneer.request.entity.RequestEntity;
@@ -26,7 +26,7 @@ public class RequestQueryService {
      * Returns a server-side paginated, filterable, searchable list of requests.
      */
     public PageResponse<RequestSummaryDto> getRequests(int page, int size, String sortBy, String sortDir,
-                                                        String sourceType, String requestStatus, String decision, String search) {
+                                                       String sourceType, String requestStatus, String decision, String search) {
         log.info("Fetching requests. page={}, size={}, sortBy={}, sortDir={}, sourceType={}, requestStatus={}, decision={}, search={}",
                 page, size, sortBy, sortDir, sourceType, requestStatus, decision, search);
 

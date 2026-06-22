@@ -1,6 +1,6 @@
 package in.org.rebit.pioneer.complaint.controller;
 
-import in.org.rebit.pioneer.common.dto.PageResponse;
+import in.org.rebit.pioneer.common.util.PageResponse;
 import in.org.rebit.pioneer.complaint.dto.ComplaintSummaryDto;
 import in.org.rebit.pioneer.complaint.service.ComplaintQueryService;
 import lombok.RequiredArgsConstructor;

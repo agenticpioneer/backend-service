@@ -1,6 +1,8 @@
 package in.org.rebit.pioneer.request.controller;
 
-import in.org.rebit.pioneer.common.dto.PageResponse;
+
+
+import in.org.rebit.pioneer.common.util.PageResponse;
 import in.org.rebit.pioneer.request.dto.CreateRequestDto;
 import in.org.rebit.pioneer.request.dto.RequestSummaryDto;
 import in.org.rebit.pioneer.request.entity.RequestEntity;

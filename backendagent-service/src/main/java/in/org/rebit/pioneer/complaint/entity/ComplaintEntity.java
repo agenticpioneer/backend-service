@@ -50,6 +50,9 @@ public class ComplaintEntity {
     @Column(name = "complaint_description", columnDefinition = "TEXT")
     private String complaintDescription;
 
+    @Column(name = "summary", columnDefinition = "TEXT")
+    private String summary;
+
     @Column(name = "reference_number", length = 100)
     private String referenceNumber;
 

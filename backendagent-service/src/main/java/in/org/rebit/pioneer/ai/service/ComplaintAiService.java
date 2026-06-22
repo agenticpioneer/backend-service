@@ -51,7 +51,7 @@ public class ComplaintAiService {
         return new ComplaintIntakeResponse(
                 new CustomerInfo(null, null, null),
                 new EntityInfo(null, "BANK"),
-                new ComplaintInfo(null, null, null, null, null),
+                new ComplaintInfo(null, null, null, null, null, null),
                 new ClassificationInfo(
                         "INSUFFICIENT_INFORMATION",
                         BigDecimal.valueOf(0.50),

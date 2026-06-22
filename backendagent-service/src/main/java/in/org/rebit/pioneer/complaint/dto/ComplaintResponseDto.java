@@ -16,6 +16,7 @@ public record ComplaintResponseDto(
         String complaintCategory,
         String complaintSubject,
         String complaintDescription,
+        String summary,
         String referenceNumber,
         LocalDate incidentDate,
         String complaintStatus,

@@ -5,19 +5,33 @@ import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDate;
 
-/**
- * Payload for registering a complaint directly from the portal (no email, no AI).
- */
 public record PortalComplaintCreateRequest(
-        @NotBlank String customerName,
-        @NotBlank String customerMobile,
-        @NotBlank @Email String customerEmail,
-        @NotBlank String entityName,
+
+        @NotBlank(message = "Customer name is required")
+        String customerName,
+
+        @NotBlank(message = "Customer mobile is required")
+        String customerMobile,
+
+        @NotBlank(message = "Customer email is required")
+        @Email(message = "Customer email must be valid")
+        String customerEmail,
+
+        @NotBlank(message = "Entity name is required")
+        String entityName,
+
         String entityType,
-        @NotBlank String complaintCategory,
+
+        @NotBlank(message = "Complaint category is required")
+        String complaintCategory,
+
         String complaintSubject,
-        @NotBlank String complaintDescription,
+
+        @NotBlank(message = "Complaint description is required")
+        String complaintDescription,
+
         String referenceNumber,
+
         LocalDate incidentDate
 ) {
 }

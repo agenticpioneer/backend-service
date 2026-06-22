@@ -54,6 +54,7 @@ public class ComplaintService {
                 .complaintCategory(request.getComplaintCategory())
                 .complaintSubject(request.getComplaintSubject())
                 .complaintDescription(request.getComplaintDescription())
+                .summary(request.getSummary())
                 .referenceNumber(request.getReferenceNumber())
                 .incidentDate(request.getIncidentDate())
                 .complaintStatus(complaintStatus.name())

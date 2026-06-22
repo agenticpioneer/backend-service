@@ -36,7 +36,7 @@ spring:
       api-key: bx_88dce2b3d86b427e89fee4227f0df678
       chat:
         options:
-          model: glm-4-7b-flash
+          model: nemotron-nano-30b
 
 gemini:
   api-key: ${GEMINI_API_KEY:}
@@ -50,9 +50,11 @@ app:
     username: agenticpioneer@gmail.com
     password: cillcesbkntxomyj
     folder: INBOX
-    polling-delay-ms: 60000
+    polling-delay-ms: 30000
   agent:
     processing-delay-ms: 30000
+
+
   ai:
     models:
       quick-reply: glm-4-7b-flash
@@ -60,6 +62,9 @@ app:
       coding: qwen-coder-30b
   complaint:
     tracking-base-url: http://localhost:4200/complaint/track
+    processing-delay-ms: 30000
+  resolution:
+    processing-delay-ms: 30000
 
 springdoc:
   swagger-ui:

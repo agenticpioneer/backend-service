@@ -6,6 +6,7 @@ public record ComplaintInfo(
         String complaintCategory,
         String complaintSubject,
         String complaintDescription,
+        String summary,
         String referenceNumber,
         LocalDate incidentDate
 ) {}

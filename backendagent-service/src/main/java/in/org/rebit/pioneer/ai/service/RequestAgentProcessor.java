@@ -62,6 +62,9 @@ public class RequestAgentProcessor {
 
             if ("VALID_COMPLAINT".equals(decision)) {
                 ComplaintEntity complaint = complaintService.createComplaint(request);
+                request.setRequestStatus(RequestStatus.COMPLAINT_CREATED.name());
+                request.setAgentStatus(AgentStatus.COMPLETED.name());
+                requestService.save(request);
 
                 notificationService.sendComplaintRegisteredMail(
                         request.getCustomerEmail(),
@@ -70,6 +73,10 @@ public class RequestAgentProcessor {
                 );
             }
             else if ("INSUFFICIENT_INFORMATION".equals(decision)) {
+                request.setRequestStatus(RequestStatus.INSUFFICIENT_INFORMATION.name());
+                request.setAgentStatus(AgentStatus.WAITING_FOR_CUSTOMER_INPUT.name());
+                requestService.save(request);
+
                 notificationService.sendMissingInformationMail(
                         request.getSenderEmail(),
                         request.getCustomerName(),
@@ -77,6 +84,10 @@ public class RequestAgentProcessor {
                 );
             }
             else if ("REJECTED".equals(decision)) {
+                request.setRequestStatus(RequestStatus.REJECTED.name());
+                request.setAgentStatus(AgentStatus.COMPLETED.name());
+                requestService.save(request);
+
                 notificationService.sendRejectedMail(
                         request.getSenderEmail(),
                         request.getCustomerName(),
@@ -122,6 +133,7 @@ public class RequestAgentProcessor {
             request.setComplaintCategory(response.complaintInfo().complaintCategory());
             request.setComplaintSubject(response.complaintInfo().complaintSubject());
             request.setComplaintDescription(response.complaintInfo().complaintDescription());
+            request.setSummary(response.complaintInfo().summary());
             request.setReferenceNumber(response.complaintInfo().referenceNumber());
             request.setIncidentDate(response.complaintInfo().incidentDate());
         }
@@ -161,48 +173,4 @@ public class RequestAgentProcessor {
         return missing;
     }
 
-    private void handleValidComplaint(RequestEntity request) {
-        log.info("Handling valid complaint. requestId={}", request.getRequestId());
-        ComplaintEntity complaint = complaintService.createComplaint(request);
-        request.setRequestStatus(RequestStatus.COMPLAINT_CREATED.name());
-        request.setAgentStatus(AgentStatus.COMPLETED.name());
-        requestService.save(request);
-        notificationService.sendMail(
-                request.getRequestId(),
-                resolveCustomerEmail(request),
-                "Complaint Registered - " + complaint.getComplaintNumber(),
-                "Your complaint has been registered successfully.\nComplaint ID: " + complaint.getComplaintNumber()
-        );
-    }
-
-    private void handleInsufficientInformation(RequestEntity request) {
-        log.info("Handling insufficient information. requestId={}", request.getRequestId());
-        request.setRequestStatus(RequestStatus.INSUFFICIENT_INFORMATION.name());
-        request.setAgentStatus(AgentStatus.WAITING_FOR_CUSTOMER_INPUT.name());
-        requestService.save(request);
-        notificationService.sendMail(
-                request.getRequestId(),
-                resolveCustomerEmail(request),
-                "Additional Information Required",
-                "We need more information to register your complaint. Missing fields: " + request.getMissingFields()
-        );
-    }
-
-    private void handleRejectedRequest(RequestEntity request) {
-        log.info("Handling rejected request. requestId={}", request.getRequestId());
-        request.setRequestStatus(RequestStatus.REJECTED.name());
-        request.setAgentStatus(AgentStatus.COMPLETED.name());
-        requestService.save(request);
-        notificationService.sendMail(
-                request.getRequestId(),
-                resolveCustomerEmail(request),
-                "Request Rejected",
-                "Your email could not be registered as a complaint. Reason: " + request.getRejectionReason()
-        );
-    }
-
-    private String resolveCustomerEmail(RequestEntity request) {
-        log.debug("Resolving customer email for requestId={}", request.getRequestId());
-        return textUtil.hasText(request.getCustomerEmail()) ? request.getCustomerEmail() : request.getSenderEmail();
-    }
 }

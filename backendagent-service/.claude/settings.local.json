@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -q clean compile)",
+      "Read(//private/tmp/lomboktest/**)",
+      "Bash(javac -processorpath /Users/kavya/.m2/repository/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar -cp /Users/kavya/.m2/repository/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar Test.java)",
+      "Bash(echo \"EXIT $?\")",
+      "Bash(xargs ls)",
+      "Bash(xargs -I{} echo {})",
+      "Bash(mvn -q -o compile)",
+      "Bash(mvn -q compile)",
+      "Bash(psql --version)",
+      "Bash(brew list *)",
+      "Bash(pg_config --version)"
+    ]
+  }
+}
